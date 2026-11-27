@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LPU Lost &amp; Found Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ================= SLIDE 0: LOGIN / REGISTER ================= -->
+  <main id="loginScreen" class="auth-wrapper">
+    <section class="auth-card">
+      <div class="auth-brand">
+        <svg class="logo-svg" viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="20" cy="20" r="18" fill="var(--accent)" />
+          <circle cx="18" cy="18" r="7" fill="none" stroke="#ffffff" stroke-width="3" />
+          <line x1="23" y1="23" x2="30" y2="30" stroke="#ffffff" stroke-width="3" stroke-linecap="round" />
+        </svg>
+        <h1>LPU Lost &amp; Found</h1>
+        <p class="muted-text">Sign in to report, verify, or claim campus items</p>
+      </div>
+
+      <div class="auth-tabs">
+        <button type="button" id="tabLogin" class="tab-btn active">Login</button>
+        <button type="button" id="tabRegister" class="tab-btn">Register</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="loginForm" novalidate>
+        <div class="form-group">
+          <label for="loginId">Registration No. / Admin ID</label>
+          <input type="text" id="loginId" placeholder="Enter Your ID" required>
+        </div>
+        <div class="form-group">
+          <label for="loginPass">Password</label>
+          <input type="password" id="loginPass" placeholder="Enter password" required>
+        </div>
+        <p id="loginError" class="error-msg"></p>
+        <button type="submit" class="btn-primary full-width">Login</button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="registerForm" class="hidden" novalidate>
+        <div class="form-group">
+          <label for="regName">Full Name</label>
+          <input type="text" id="regName" placeholder="Enter Your Name" required>
+        </div>
+        <div class="form-group">
+          <label for="regId">LPU Reg. No. (8 digits)</label>
+          <input type="text" id="regId" placeholder="Enter Your ID" required>
+        </div>
+        <div class="form-group">
+          <label for="regRole">Role</label>
+          <select id="regRole">
+            <option value="Student">Student</option>
+            <option value="Staff">Staff</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="regPass">Password</label>
+          <input type="password" id="regPass" placeholder="Create password" required>
+        </div>
+        <p id="regError" class="error-msg"></p>
+        <button type="submit" class="btn-primary full-width">Create Account</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- ================= MAIN APP ================= -->
+  <div id="appScreen" class="hidden">
+    <header class="site-header">
+      <div class="brand">
+        <svg class="logo-svg" viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="20" cy="20" r="18" fill="var(--accent)" />
+          <circle cx="18" cy="18" r="7" fill="none" stroke="#ffffff" stroke-width="3" />
+          <line x1="23" y1="23" x2="30" y2="30" stroke="#ffffff" stroke-width="3" stroke-linecap="round" />
+        </svg>
+        <div>
+          <h1 id="headerTitle">Home</h1>
+          <small id="userGreeting">Welcome</small>
+        </div>
+      </div>
+
+      <!-- Oval / Pill Navigation -->
+      <nav aria-label="Main Navigation">
+        <ul class="nav-list">
+          <li><button type="button" class="nav-pill active" data-view="view-home">Home</button></li>
+          <li><button type="button" class="nav-pill" onclick="goToBrowse()">Browse Items</button></li>
+          <li><button type="button" class="nav-pill" data-view="view-records">Records &amp; History</button></li>
+          <li><button type="button" class="nav-pill" data-view="view-messages">Messages</button></li>
+        </ul>
+      </nav>
+
+      <div class="header-controls">
+        <button type="button" id="themeToggle" class="btn-outline">🌙 Dark</button>
+        <button type="button" id="logoutBtn" class="btn-danger">Logout</button>
+      </div>
+    </header>
+
+    <main class="container">
+
+      <!-- ================= SLIDE 1: HOME + BROWSE ITEMS BELOW ================= -->
+      <section id="view-home" class="view-slide">
+        <div class="hero-card">
+          <span id="heroRoleBadge" class="role-badge">Student Dashboard</span>
+          <h2 id="heroWelcomeTitle" class="hero-title">Welcome back!</h2>
+          <p class="hero-subtitle">
+            One campus. One platform. Every lost item deserves a way back home.
+          </p>
+          <button type="button" class="hero-btn" onclick="goToBrowse()">
+            Browse Items &rarr;
+          </button>
+        </div>
+
+        <div class="action-cards-grid">
+          <article class="action-card lost-card" onclick="openReportSlide('Lost')">
+            <div class="action-icon icon-lost" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                <line x1="12" y1="9" x2="12" y2="13"></line>
+                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+              </svg>
+            </div>
+            <h3>Report Lost Item</h3>
+            <p class="action-desc">
+              Misplaced something on campus? Log public details + hidden proof for verification.
+            </p>
+            <span class="action-link link-lost">Open Lost Item Form &rarr;</span>
+          </article>
+
+          <article class="action-card found-card" onclick="openReportSlide('Found')">
+            <div class="action-icon icon-found" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"></circle>
+                <polyline points="9 12 11 14 15 10"></polyline>
+              </svg>
+            </div>
+            <h3>Report Found Item</h3>
+            <p class="action-desc">
+              Found someone's belonging? Keep secret details hidden so only the real owner can claim it.
+            </p>
+            <span class="action-link link-found">Open Found Item Form &rarr;</span>
+          </article>
+        </div>
+
+        <!-- Browse Items Section (Always visible below Home cards) -->
+        <div id="browse-section" class="home-browse">
+          <h2 class="section-title">Browse Campus Items</h2>
+
+          <div class="stats-grid">
+            <article class="stat-card">
+              <h3 id="statTotal">0</h3>
+              <p>Total Reports</p>
+            </article>
+            <article class="stat-card">
+              <h3 id="statLost">0</h3>
+              <p>Lost Items</p>
+            </article>
+            <article class="stat-card">
+              <h3 id="statFound">0</h3>
+              <p>Found Items</p>
+            </article>
+            <article class="stat-card">
+              <h3 id="statClaimed">0</h3>
+              <p>Claimed</p>
+            </article>
+          </div>
+
+          <div class="filter-bar">
+            <input type="search" id="searchInput" placeholder="Search by item name, block, or category...">
+            <select id="filterStatus" aria-label="Filter by status">
+              <option value="All">All Status</option>
+              <option value="Lost">Lost</option>
+              <option value="Found">Found</option>
+              <option value="Claimed">Claimed</option>
+            </select>
+            <select id="filterCategory" aria-label="Filter by category">
+              <option value="All">All Categories</option>
+              <option value="Electronics">Electronics</option>
+              <option value="ID Card">ID Card / Documents</option>
+              <option value="Accessories">Accessories / Bag</option>
+              <option value="Books">Books / Stationery</option>
+            </select>
+          </div>
+
+          <div id="itemsGrid" class="items-grid"></div>
+        </div>
+      </section>
+
+      <!-- ================= SLIDE 2: REPORT LOST / FOUND FORM ================= -->
+      <section id="view-report" class="view-slide hidden">
+        <div class="slide-topbar">
+          <button type="button" class="btn-outline" onclick="showView('view-home', 'Home')">&larr; Back to Home</button>
+          <span id="reportTypeBadge" class="status-pill" data-status="Lost">Lost Report</span>
+        </div>
+
+        <div class="card">
+          <h2 class="section-title" id="reportFormHeading">Report a Lost Item</h2>
+          <form id="reportForm" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="itemName">Item Name *</label>
+                <input type="text" id="itemName" placeholder="e.g., Boat Airdopes / Student ID" required>
+              </div>
+              <div class="form-group">
+                <label for="itemCategory">Category *</label>
+                <select id="itemCategory">
+                  <option value="Electronics">Electronics</option>
+                  <option value="ID Card">ID Card / Documents</option>
+                  <option value="Accessories">Accessories / Bag</option>
+                  <option value="Books">Books / Stationery</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>Report Type *</label>
+                <div class="radio-group">
+                  <label><input type="radio" name="reportType" value="Lost" checked> Lost</label>
+                  <label><input type="radio" name="reportType" value="Found"> Found</label>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="itemDate">Date *</label>
+                <input type="date" id="itemDate" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="itemLocation">Campus Location *</label>
+              <input type="text" id="itemLocation" placeholder="e.g., Block 34, Central Library" required>
+            </div>
+
+            <div class="form-group">
+              <label for="itemDesc">Public Description (Visible to everyone)</label>
+              <textarea id="itemDesc" rows="2" placeholder="General color, brand, or where it was found/lost..."></textarea>
+            </div>
+
+            <!-- Hidden Private Details -->
+            <div class="form-group private-field">
+              <label for="itemPrivate">🔒 Private / Hidden Verification Details (Only Admin &amp; You can see)</label>
+              <textarea id="itemPrivate" rows="2" placeholder="e.g., Serial number, scratch on back, wallpaper, or items inside bag..."></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="imageInput">Item Photo (Optional)</label>
+              <input type="file" id="imageInput" accept="image/*">
+              <img id="imagePreview" class="preview-img hidden" alt="Selected item preview">
+            </div>
+
+            <p id="formError" class="error-msg"></p>
+            <div class="form-actions">
+              <button type="submit" class="btn-primary">Submit Report</button>
+              <button type="button" class="btn-outline" onclick="showView('view-home', 'Home')">Cancel</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- ================= SLIDE 3: RECORDS & CLAIM HISTORY ================= -->
+      <section id="view-records" class="view-slide hidden">
+        <div class="slide-topbar">
+          <button type="button" class="btn-outline" onclick="showView('view-home', 'Home')">&larr; Back to Home</button>
+        </div>
+
+        <div class="card">
+          <h2 class="section-title">All Campus Records &amp; Claim History</h2>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Item</th>
+                  <th>Location</th>
+                  <th>Reported By</th>
+                  <th>Status</th>
+                  <th>Claim / History</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="recordsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SLIDE 4: CAMPUS MESSAGES & WARNINGS ================= -->
+      <section id="view-messages" class="view-slide hidden">
+        <div class="slide-topbar">
+          <button type="button" class="btn-outline" onclick="showView('view-home', 'Home')">&larr; Back to Home</button>
+        </div>
+
+        <div class="card">
+          <h2 class="section-title">Direct Messages &amp; Security Notices</h2>
+          <div id="chatBox" class="chat-box"></div>
+          <form id="chatForm" class="chat-form">
+            <input type="text" id="chatInput" placeholder="Write a message about a lost/found item..." required>
+            <button type="submit" class="btn-primary">Send</button>
+          </form>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="site-footer">
+      <p>&copy; <span id="currentYear"></span> LPU Lost &amp; Found System | CSE326 Project</p>
+    </footer>
+  </div>
+
+  <!-- ================= CLAIM / DISPUTE VERIFICATION MODAL ================= -->
+  <div id="claimModal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h3 id="modalTitle">Verify Ownership</h3>
+      <p id="modalSubtitle" class="muted-text">Provide specific details so the Admin or Reporter can verify this item belongs to you.</p>
+      <form id="claimForm" novalidate>
+        <div class="form-group">
+          <label for="claimProofInput">Proof / Identifying Details *</label>
+          <textarea id="claimProofInput" rows="3" placeholder="Describe unique marks, serial number, contents, or receipt details..." required></textarea>
+        </div>
+        <p id="claimError" class="error-msg"></p>
+        <div class="form-actions">
+          <button type="submit" class="btn-primary">Submit Verification</button>
+          <button type="button" id="closeModalBtn" class="btn-outline">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
