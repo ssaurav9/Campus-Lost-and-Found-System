@@ -199,9 +199,12 @@ registerForm.addEventListener("submit", (e) => {
   const id = document.getElementById("regId").value.trim();
   const role = document.getElementById("regRole").value;
   const password = document.getElementById("regPass").value.trim();
+  const confirmPassword = document.getElementById("regConfirmPass").value.trim();
   const errorEl = document.getElementById("regError");
   errorEl.textContent = "";
 
+  const regNoPattern = /^\d{8}$/;
+  
   if (name.length < 2) {
     errorEl.textContent = "Please enter your full name.";
     return;
@@ -212,6 +215,10 @@ registerForm.addEventListener("submit", (e) => {
   }
   if (password.length < 4) {
     errorEl.textContent = "Password must be at least 4 characters.";
+    return;
+  }
+  if (password !== confirmPassword) {
+    errorEl.textContent = "Passwords do not match.";
     return;
   }
   if (users.some(u => u.id === id)) {
