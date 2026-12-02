@@ -1,7 +1,6 @@
 /* ================= STORAGE KEYS & DEFAULT DATA ================= */
 const KEYS = {
   USERS: "lpu_lf_users_final",
-  ITEMS: "lpu_lf_items_final",
   ITEMS: "lpu_lf_items_v2",
   MESSAGES: "lpu_lf_messages_final",
   THEME: "lpu_lf_theme_final",
