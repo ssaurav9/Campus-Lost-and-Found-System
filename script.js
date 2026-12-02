@@ -9,8 +9,8 @@ const KEYS = {
 
 const defaultUsers = [
   { id: "admin", name: "Campus Admin", role: "Admin", password: "admin" },
-  { id: "12619209", name: "Saurav Kumar", role: "Student", password: "Saurav00" },
-  { id: "12612345", name: "Rahul Verma", role: "Student", password: "123456" }
+  { id: "12601234", name: "Saurav Kumar", role: "Student", password: "Saurav00" },
+  { id: "12605678", name: "Rahul Verma", role: "Student", password: "123456" }
 ];
 
 const defaultItems = [
@@ -21,16 +21,15 @@ const defaultItems = [
     status: "Found",
     location: "Block 34, Room 204",
     date: "2026-11-24",
-    reporterId: "12619209",
-    reportedBy: "Saurav Kumar (12619209)",
+    reporterId: "12601234",
+    reportedBy: "Saurav Kumar (12601234)",
     desc: "Black FX-991EX found on the second row desk.",
     privateDetails: "Has a small Batman sticker and initials 'R.V.' scratched on the back cover.",
     pendingClaim: null,
     claimedBy: "",
     claimedById: "",
     claimedDate: "",
-    dispute: null,
-    image: ""
+    dispute: null
   },
   {
     id: "LF-102",
@@ -39,17 +38,16 @@ const defaultItems = [
     status: "Lost",
     location: "Central Library Gate",
     date: "2026-11-25",
-    reporterId: "12612345",
-    reportedBy: "Rahul Verma (12612345)",
-    desc: "Lost my ID card with blue lanyard near the scanner.",
+    reporterId: "12605678",
+    reportedBy: "Rahul Verma (12605678)",
+    desc: "Lost my ID card with blue lanyard near the entry scanner.",
     privateDetails: "Reg No. ends in 5678, holder has a small crack on the top right.",
     pendingClaim: null,
     claimedBy: "",
     claimedById: "",
     claimedDate: "",
-    dispute: null,
-    image: ""
-  }
+    dispute: null
+  },
   {
     id: "LF-103",
     name: "boAt Airdopes 141",
@@ -57,8 +55,8 @@ const defaultItems = [
     status: "Found",
     location: "Uni Mall Food Court",
     date: "2026-11-26",
-    reporterId: "12619209",
-    reportedBy: "Saurav Kumar (12619209)",
+    reporterId: "12601234",
+    reportedBy: "Saurav Kumar (12601234)",
     desc: "Black charging case found near the Domino's seating area.",
     privateDetails: "Only the right earbud is inside; charging port has slight scratches.",
     pendingClaim: {
@@ -78,8 +76,8 @@ const defaultItems = [
     status: "Lost",
     location: "Block 38, Ground Floor",
     date: "2026-11-27",
-    reporterId: "12612345",
-    reportedBy: "Rahul Verma (12612345)",
+    reporterId: "12605678",
+    reportedBy: "Rahul Verma (12605678)",
     desc: "Dark grey backpack with a black water bottle in the side pocket.",
     privateDetails: "Contains a Python lab manual and a red USB Type-C cable in the front zip.",
     pendingClaim: null,
@@ -112,8 +110,8 @@ const defaultItems = [
     status: "Lost",
     location: "Block 29, Computer Lab 3",
     date: "2026-11-29",
-    reporterId: "12619209",
-    reportedBy: "Saurav Kumar (12619209)",
+    reporterId: "12601234",
+    reportedBy: "Saurav Kumar (12601234)",
     desc: "Black HP blue-pin adapter left plugged in near row 4.",
     privateDetails: "Has white insulation tape wrapped near the adapter brick.",
     pendingClaim: null,
@@ -146,8 +144,8 @@ const defaultItems = [
     status: "Lost",
     location: "LPU Sports Complex",
     date: "2026-12-01",
-    reporterId: "12612345",
-    reportedBy: "Rahul Verma (12612345)",
+    reporterId: "12605678",
+    reportedBy: "Rahul Verma (12605678)",
     desc: "Two silver keys on a black metal ring dropped near the badminton court.",
     privateDetails: "Attached to a small blue rubber tag with room number 412 written in marker.",
     pendingClaim: null,
@@ -163,13 +161,13 @@ const defaultItems = [
     status: "Claimed",
     location: "Block 34, Corridor",
     date: "2026-11-22",
-    reporterId: "12619209",
-    reportedBy: "Saurav Kumar (12619209)",
+    reporterId: "12601234",
+    reportedBy: "Saurav Kumar (12601234)",
     desc: "Black expandable plastic tube with shoulder strap.",
     privateDetails: "Contains 3 A2 sheets and a Camlin roller scale inside.",
     pendingClaim: null,
-    claimedBy: "Rahul Verma (12612345)",
-    claimedById: "12612345",
+    claimedBy: "Rahul Verma (12605678)",
+    claimedById: "12605678",
     claimedDate: "11/23/2026",
     dispute: null
   },
@@ -185,8 +183,8 @@ const defaultItems = [
     desc: "Transparent card pouch containing bus pass and library slip.",
     privateDetails: "Bus route Phagwara–Jalandhar, valid till December 2026.",
     pendingClaim: null,
-    claimedBy: "Saurav Kumar (12619209)",
-    claimedById: "12619209",
+    claimedBy: "Saurav Kumar (12601234)",
+    claimedById: "12601234",
     claimedDate: "11/24/2026",
     dispute: null
   }
